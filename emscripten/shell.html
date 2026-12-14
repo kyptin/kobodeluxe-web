@@ -85,9 +85,13 @@
   var block = {37:1,38:1,39:1,40:1,32:1,33:1,34:1,35:1,36:1,9:1,8:1};
   window.addEventListener('keydown', function (e) { if (block[e.keyCode]) e.preventDefault(); }, {passive:false});
   document.getElementById('canvas').addEventListener('mousedown', function () { this.focus(); });
-  document.getElementById('fs').addEventListener('click', function () {
-    var w = document.getElementById('wrap');
-    (w.requestFullscreen || w.webkitRequestFullscreen).call(w);
+  // An iPhone has no fullscreen for page elements; hide the button there.
+  var wrap = document.getElementById('wrap'), fs = document.getElementById('fs');
+  var goFull = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
+  if (!goFull) fs.style.display = 'none';
+  fs.addEventListener('click', function () {
+    var p = goFull.call(wrap);
+    if (p && p.catch) p.catch(function (e) { console.warn(e); });
     document.getElementById('canvas').focus();
   });
   window.addEventListener('error', function (e) { document.getElementById('status').textContent = 'Error: ' + e.message; });
