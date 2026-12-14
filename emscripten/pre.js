@@ -1,4 +1,5 @@
 // Kobo Deluxe web glue: canvas, logging, persistence (IDBFS), click-to-start.
+// Touch controls are in touch.js.
 var Module = typeof Module !== 'undefined' ? Module : {};
 Module.noInitialRun = true;
 Module.print = function () { console.log.apply(console, arguments); };
@@ -53,7 +54,16 @@ window.koboStart = function () {
   var c = document.getElementById('canvas');
   c.tabIndex = 0;
   c.focus();
-  try { Module.callMain([]); } catch (e) { console.warn(e); }
+  // Touch controls have no fire button, so a touch device fires all the time.
+  var touch = window.matchMedia('(pointer: coarse)').matches;
+  KoboTouch.applyOverrides(KoboTouch.config, location.search);
+  Module.koboTouch = KoboTouch;
+  KoboTouch.attach(document.getElementById('stage'), window, function () {
+    // iOS only lets sound start from inside a touch handler.
+    var ctx = Module.SDL2 && Module.SDL2.audioContext;
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+  });
+  try { Module.callMain(touch ? ['-always_fire'] : []); } catch (e) { console.warn(e); }
   c.focus();
   setInterval(Module.persistNow, 5000);
   document.addEventListener('visibilitychange', function () {
