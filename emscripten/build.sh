@@ -94,7 +94,7 @@ SHELL_OPT=""
 DATA_OPT="--preload-file ${SRCDIR}/data@/kobo/share/kobodeluxe"
 [ "${KOBO_EMBED}" = 1 ] && DATA_OPT="--embed-file ${SRCDIR}/data@/kobo/share/kobodeluxe"
 PREJS_OPT=""
-[ -f "${EMDIR}/pre.js" ] && PREJS_OPT="--pre-js ${EMDIR}/pre.js"
+[ -f "${EMDIR}/pre.js" ] && PREJS_OPT="--pre-js ${EMDIR}/pre.js --pre-js ${EMDIR}/touch.js"
 em++ -O2 $(find "${KOBOOBJ}" -name '*.o' | sort) \
 	"${DEPS}/libSDL12.a" "${DEPS}/img_shim.o" \
 	"${DEPS}/sdl2-install/lib/libSDL2.a" \

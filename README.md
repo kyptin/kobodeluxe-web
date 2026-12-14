@@ -18,6 +18,21 @@ The game code is unchanged. Everything specific to the browser lives in
 - `shell.html` and `pre.js` provide the web page, a click-to-start overlay
   (browsers only allow audio after a click), and scores and settings saved in
   IndexedDB.
+- `touch.js` provides the touch controls (see below).
+
+## Touch controls
+
+On a phone or tablet, keep a finger down anywhere in the game area and swipe:
+the ship turns each time the finger starts moving in a new direction, with no
+need to lift. A tap selects in the menus and pauses the game, and a two-finger
+tap opens the menu or goes back. The ship fires all the time (the game's own
+"Always Fire" option), since there is no fire button.
+
+The swipe thresholds are the `config` object at the top of `emscripten/touch.js`.
+To try other values on a device without rebuilding, put them in the URL, for
+example `?touch.slopPx=10&touch.switchDeg=45`, or change
+`Module.koboTouch.config` from the console. `node --test emscripten/touch.test.js`
+runs the tests for the swipe recogniser.
 
 ## Building
 
